@@ -1,7 +1,8 @@
-// Dựng toàn bộ trang từ du-lieu.js. Sửa dữ liệu xong thì chạy lại:   node build.mjs
+// Dựng toàn bộ trang từ du-lieu.js. Sửa dữ liệu, CSS hay JS xong thì chạy lại:   node build.mjs
 // Trang ra là HTML tĩnh: nháy đúp index.html là mở được, không cần máy chủ.
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { BO_NGHIA, GOC_AM, HO_MAU, CAU_NOI, BO_KHAC, CHU } from './du-lieu.js';
 
 const GOC = import.meta.dirname; // chạy từ thư mục nào cũng ghi đúng chỗ
@@ -411,6 +412,14 @@ const chiMuc = [
   ...TAT_CA.filter(r => !r.laBoKien).map(r => [r.chu, (r.gian || '') + (r.nhat || ''), r.hv, r.py, r.on, r.nghia, noiO(r), r.am ? `họ ${r.am}` : `bộ ${r.bo.find(x => x.goc).dang}`]),
 ];
 TRANG.set('chi-muc.js', `// File do build.mjs sinh ra, đừng sửa tay.\nwindow.CHI_MUC=${JSON.stringify(chiMuc)};\n`);
+
+// ───────── Dấu phiên bản cho CSS và JS ─────────
+// GitHub Pages cho trình duyệt giữ mỗi file 10 phút. Không có dấu này thì người quay lại nhận trang mới mà vẫn dùng CSS cũ, bố cục vỡ.
+// Dấu tính từ nội dung: file nào đổi thì địa chỉ của nó đổi theo, trình duyệt phải tải bản mới. Bỏ \r để máy Windows và Linux ra cùng một dấu.
+const dauCua = f => createHash('sha1').update((TRANG.get(f) ?? fs.readFileSync(path.join(GOC, f), 'utf8')).replaceAll('\r\n', '\n')).digest('hex').slice(0, 8);
+TRANG.set('mau/index.html', fs.readFileSync(path.join(GOC, 'mau/index.html'), 'utf8')); // trang viết tay, build chỉ thay dấu
+for (const [f, noiDung] of TRANG) if (f.endsWith('.html')) TRANG.set(f, noiDung.replace(/((?:href|src)=")([^":?]+\.(?:css|js))(?:\?v=\w+)?(?=")/g,
+  (_, truoc, file) => `${truoc}${file}?v=${dauCua(path.posix.join(path.posix.dirname(f), file))}`));
 
 // ───────── Ghi file, dọn trang cũ không còn dùng ─────────
 let doi = 0, xoa = 0;
