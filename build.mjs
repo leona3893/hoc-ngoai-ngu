@@ -210,6 +210,7 @@ const dauMuc = (ten, dem) => `<div class="section-head"><h2>${ten}</h2><span cla
         <ol class="buoc">${buoc.map(([m, c, lop, t, p]) => `<li><a class="term${lop}" href="${m}/index.html"><span class="o-chu nho${lop}">${han(c)}</span><h3>${t}</h3><p>${p}</p></a></li>`).join('')}</ol>
         <p class="cap">${soNghia + soAm} bộ kiện này cộng các nét đơn ghép trọn được 78% chữ Jōyō của Nhật và 80% chữ Trung thông dụng, tính theo dạng phồn thể.</p>
         <div class="banner co-hinh"><img src="doan-am/thuyen.svg" alt="" width="400" height="270" /><div><b>Đoán pinyin và on'yomi từ âm Hán Việt</b><span>Với đuôi -ng, -n, -m, -c, -t, đoán đúng âm cuối từ 94% trở lên. Chơi thử: thuyền chở chữ qua ba bến Việt, Trung, Nhật, bạn đoán âm.</span><p><a href="doan-am/index.html">Chơi đoán âm →</a><a class="phu" href="cau-noi-am/index.html">Xem cầu nối âm</a></p></div></div>
+        <div class="banner co-hinh"><img src="rap-chu/bia.svg" alt="" width="400" height="270" /><div><b>Ráp mảnh thành chữ</b><span>Mỗi họ chữ là một nhân vật. Bạn ráp thêm một mảnh, nhân vật biến hình theo nghĩa chữ mới: bánh bao thêm tay là ôm, thêm nước là ra bọt.</span><p><a href="rap-chu/index.html">Chơi ráp chữ →</a></p></div></div>
       </section>
       <section class="section">
         ${dauMuc('Bộ nghĩa theo chủ đề', `${soNghia} bộ`)}
@@ -272,9 +273,12 @@ TRANG.set('cau-noi-am/index.html', trang({
       <p>KANJIDIC2 và JMdict là tài sản của Electronic Dictionary Research and Development Group, được dùng ở đây theo <a href="https://www.edrdg.org/edrdg/licence.html">giấy phép của nhóm</a>. Hai bộ này và CC-CEDICT đều theo giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi">CC BY-SA 4.0</a>; phần dữ liệu lấy từ đó đã được chọn lọc, chỉnh sửa và vẫn theo giấy phép này.</p></article>`,
 }));
 
+// Bảng ba âm kèm nút nghe, hai trò chơi dùng chung
+const loa = t => `<button class="loa" type="button" aria-label="Nghe tiếng ${t}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.5 6.5a7.7 7.7 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
+const bangAm = id => `<dl class="ba-am ba-ben" id="${id}"><div><dt>Việt</dt><dd lang="vi"></dd></div><div><dt>Trung</dt><dd lang="zh-Latn"></dd>${loa('Trung')}</div><div><dt>Nhật</dt><dd lang="ja-Latn"></dd>${loa('Nhật')}</div></dl>`;
+
 // Trò đoán âm. Phần chơi nằm ở doan-am/*.js, đây chỉ dựng khung trang
 {
-  const loa = t => `<button class="loa" type="button" aria-label="Nghe tiếng ${t}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.5 6.5a7.7 7.7 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
   TRANG.set('doan-am/index.html', trang({
     up: '../', tieuDe: 'Trò chơi đoán âm từ tiếng Việt', moTa: "Thuyền chở chữ Hán qua ba bến Việt, Trung, Nhật. Bạn dựa vào âm Hán Việt để đoán pinyin và on'yomi.",
     rieng: ['<link rel="stylesheet" href="doan-am.css" />', ...['net', 'chu', 'bien', 'doan-am'].map(f => `<script src="${f}.js" defer></script>`)].join('\n  '),
@@ -287,7 +291,7 @@ TRANG.set('cau-noi-am/index.html', trang({
           <div class="hang-hoi"><h2 class="cau-hoi" id="cau-hoi"></h2><p class="thu-tu" id="thu-tu"></p></div>
           <div class="chon-am" id="chon-am" role="group" aria-labelledby="cau-hoi"><button type="button"></button><button type="button"></button><button type="button"></button></div>
           <button class="tiep" id="tiep" type="button" hidden></button><button class="tiep lai" id="lai" type="button" hidden>Chơi lại màn này</button>
-          <dl class="ba-am ba-ben" id="ba-ben"><div><dt>Việt</dt><dd lang="vi"></dd></div><div><dt>Trung</dt><dd lang="zh-Latn"></dd>${loa('Trung')}</div><div><dt>Nhật</dt><dd lang="ja-Latn"></dd>${loa('Nhật')}</div></dl>
+          ${bangAm('ba-ben')}
         </div>
         <p class="chu-thich">Cách chơi: bấm âm bạn đoán, thuyền sẽ chở chữ sang bến đó rồi lộ đáp án. Chữ trên buồm giữ nguyên, hai thùng âm thì đổi nhãn theo từng bến. Để ý thùng tím, nó đổi rất đều.</p>
       </section>
@@ -296,6 +300,26 @@ TRANG.set('cau-noi-am/index.html', trang({
       <p class="cap">Nét chữ họ ${han('青')} dựa trên <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © Ulrich Apel, giấy phép <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.vi">CC BY-SA 3.0</a>. Điểm chỉ lưu trên máy bạn.</p>`,
   }));
 }
+
+// Trò ráp chữ. Phần chơi nằm ở rap-chu/*.js; nút, bảng âm, thẻ chọn màn dùng chung kiểu với trò đoán âm
+TRANG.set('rap-chu/index.html', trang({
+  up: '../', tieuDe: 'Trò chơi ráp mảnh thành chữ', moTa: 'Mỗi họ chữ Hán là một nhân vật. Ráp thêm một mảnh nghĩa, nhân vật biến hình theo nghĩa của chữ mới.',
+  rieng: ['../doan-am/doan-am', 'rap-chu'].map(f => `<link rel="stylesheet" href="${f}.css" />`).concat(['net', 'hinh', 'chu', 'rap-chu'].map(f => `<script src="${f}.js" defer></script>`)).join('\n  '),
+  than: `<div class="doan-dau"><h1>Ráp mảnh thành chữ</h1><span class="tag" id="ten-man"></span><p class="brief">Đổi một mảnh là ra chữ khác, âm vẫn gần giống.</p></div>
+      <noscript><p class="analogy">Trò này cần bật JavaScript mới chơi được.</p></noscript>
+      <section class="rap" aria-label="Trò ráp chữ">
+        <div class="de"><div class="de-hinh tinh" id="de-hinh" role="img" hidden></div><div class="hang-hoi"><h2 class="cau-hoi" id="cau-hoi"></h2><p class="thu-tu" id="thu-tu"></p></div></div>
+        <svg class="bien" id="san" viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" role="img"></svg>
+        <div class="khay" id="khay" role="group" aria-labelledby="cau-hoi" hidden></div>
+        <p class="loi" id="loi" role="status"></p>
+        <div class="hang-nut"><button class="tiep" id="tiep" type="button"></button><button class="tiep lai" id="lai" type="button" hidden>Chơi lại màn này</button></div>
+        ${bangAm('ba-am')}
+        <p class="chu-thich">Cách chơi: kéo một mảnh vào ô trống trên bảng, hoặc bấm vào mảnh đó. Mảnh nào cũng ráp ra chữ thật, nên ráp sai vẫn gặp thêm một chữ. <b class="n">Xanh lá</b> là phần nghĩa, <b class="a">tím</b> là phần âm.</p>
+      </section>
+      <section class="cac-man rap-man tinh" aria-labelledby="muc-man">${dauMuc('<span id="muc-man">Chọn màn</span>', '5 chữ mỗi màn')}<ol id="ds-man"></ol></section>
+      <section class="bo-anh tinh" id="bo-anh" aria-labelledby="muc-anh" hidden>${dauMuc('<span id="muc-anh"></span>', '')}<ul></ul></section>
+      <p class="cap">Hình và câu nhớ là mẹo, không phải lúc nào cũng đúng nguồn gốc chữ. Điểm chỉ lưu trên máy bạn.</p>`,
+}));
 
 // Trang từng bộ kiện
 for (const loai of ['bo-nghia', 'goc-am']) {
