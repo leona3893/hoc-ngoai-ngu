@@ -77,6 +77,7 @@ h1 { font-size:clamp(40px, 5.6vw, 66px); letter-spacing:-.065em; line-height:1; 
 .banner { display:flex; align-items:center; justify-content:space-between; gap:16px 20px; flex-wrap:wrap; background:var(--dark); color:#eaf3ec; border-radius:18px; padding:20px 24px; margin-top:20px; }
 .banner b { display:block; font-size:19px; letter-spacing:-.03em; margin-bottom:4px; color:#fff; } .banner span { color:#b5ccb8; font-size:15px; }
 .banner a { flex:none; background:var(--lime); color:var(--ink); font-weight:700; padding:12px 20px; border-radius:100px; text-decoration:none; }
+.banner.co-hinh { flex-wrap:nowrap; justify-content:flex-start; gap:28px; padding:18px; } .banner img { display:block; flex:none; width:270px; height:auto; border-radius:14px; } .banner p { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; } .banner a.phu { background:none; color:#eaf3ec; box-shadow:inset 0 0 0 1px #4a6b58; }
 .chips { display:flex; flex-wrap:wrap; gap:9px; margin:22px 0 6px; }
 .chip { border:1px solid var(--line); background:var(--card); border-radius:100px; padding:8px 14px; color:#47554d; font-size:14px; text-decoration:none; } .chip:hover { color:#123a26; background:var(--lime); border-color:var(--lime); }
 .tag { display:inline-block; background:#e7f3dd; color:#29613f; padding:6px 10px; border-radius:100px; font-weight:700; font-size:12px; } .tag.am { background:var(--purple-soft); color:var(--purple); }
@@ -159,7 +160,7 @@ footer { margin-top:44px; padding:40px 0 44px; color:var(--muted); font-size:14p
 @media (max-width:760px) {
   .hero { grid-template-columns:minmax(0, 1fr); padding-top:26px; gap:34px; } .hero-card { transform:none; box-shadow:8px 8px 0 var(--lime); margin-right:8px; }
   .grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .buoc, .ds-ho { grid-template-columns:minmax(0, 1fr); } .foot-grid { grid-template-columns:1fr 1fr; gap:28px 20px; } .foot-brand { grid-column:1 / -1; }
-  .banner a { width:100%; text-align:center; }
+  .banner a { width:100%; text-align:center; } .banner.co-hinh { flex-direction:column; align-items:stretch; gap:16px; padding:14px 14px 16px; } .banner img { width:100%; }
   .tren { flex-direction:column-reverse; align-items:stretch; } .tim-khung.gon { width:100%; } .gon .tim-kq { left:0; width:auto; }
 
   /* Bảng họ chữ thành thẻ: chữ bên trái, ba âm thẳng hàng ở trên, nghĩa và từ ở dưới */

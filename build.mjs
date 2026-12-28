@@ -138,7 +138,8 @@ const oTim = (up, lon) => `<div class="tim-khung${lon ? '' : ' gon'}">
 
 const logo = up => `<a class="brand" href="${up}index.html"><span class="mark" aria-hidden="true">${han('人')}</span> ${TEN}</a>`;
 
-function trang({ up, muc, tieuDe, moTa, duong, than }) {
+// rieng: thẻ CSS và JS riêng của trang, dùng thay cho hai file của ô tìm
+function trang({ up, muc, tieuDe, moTa, duong, than, rieng }) {
   const menu = MENU.map(([m, t]) => `<a href="${up}${m}/index.html"${m === muc ? ' aria-current="true"' : ''}>${t}</a>`).join('');
   const crumb = duong ? `<div class="tren"><nav class="crumb" aria-label="Đường dẫn">${duong.map(([t, h]) => h ? `<a href="${h}">${t}</a>` : `<span aria-current="page">${t}</span>`).join(' › ')}</nav>${oTim(up)}</div>` : '';
   return `<!doctype html>
@@ -150,8 +151,8 @@ function trang({ up, muc, tieuDe, moTa, duong, than }) {
   <meta name="description" content="${esc(moTa)}" />
   <link rel="icon" href="${up}favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="${up}styles.css" />
-  <script src="${up}chi-muc.js" defer></script>
-  <script src="${up}tra.js" defer></script>
+  ${rieng || `<script src="${up}chi-muc.js" defer></script>
+  <script src="${up}tra.js" defer></script>`}
 </head>
 <body>
   <div class="wrap">
@@ -208,7 +209,7 @@ const dauMuc = (ten, dem) => `<div class="section-head"><h2>${ten}</h2><span cla
         ${dauMuc('Học theo ba bước', `${soNghia + soAm} bộ kiện, ${CHU.length} chữ`)}
         <ol class="buoc">${buoc.map(([m, c, lop, t, p]) => `<li><a class="term${lop}" href="${m}/index.html"><span class="o-chu nho${lop}">${han(c)}</span><h3>${t}</h3><p>${p}</p></a></li>`).join('')}</ol>
         <p class="cap">${soNghia + soAm} bộ kiện này cộng các nét đơn ghép trọn được 78% chữ Jōyō của Nhật và 80% chữ Trung thông dụng, tính theo dạng phồn thể.</p>
-        <div class="banner"><div><b>Đoán pinyin và on'yomi từ âm Hán Việt</b><span>Với đuôi -ng, -n, -m, -c, -t, đoán đúng âm cuối từ 94% trở lên.</span></div><a href="cau-noi-am/index.html">Xem cầu nối âm →</a></div>
+        <div class="banner co-hinh"><img src="doan-am/thuyen.svg" alt="" width="400" height="270" /><div><b>Đoán pinyin và on'yomi từ âm Hán Việt</b><span>Với đuôi -ng, -n, -m, -c, -t, đoán đúng âm cuối từ 94% trở lên. Chơi thử: thuyền chở chữ qua ba bến Việt, Trung, Nhật, bạn đoán âm.</span><p><a href="doan-am/index.html">Chơi đoán âm →</a><a class="phu" href="cau-noi-am/index.html">Xem cầu nối âm</a></p></div></div>
       </section>
       <section class="section">
         ${dauMuc('Bộ nghĩa theo chủ đề', `${soNghia} bộ`)}
@@ -270,6 +271,31 @@ TRANG.set('cau-noi-am/index.html', trang({
       </ul>
       <p>KANJIDIC2 và JMdict là tài sản của Electronic Dictionary Research and Development Group, được dùng ở đây theo <a href="https://www.edrdg.org/edrdg/licence.html">giấy phép của nhóm</a>. Hai bộ này và CC-CEDICT đều theo giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi">CC BY-SA 4.0</a>; phần dữ liệu lấy từ đó đã được chọn lọc, chỉnh sửa và vẫn theo giấy phép này.</p></article>`,
 }));
+
+// Trò đoán âm. Phần chơi nằm ở doan-am/*.js, đây chỉ dựng khung trang
+{
+  const loa = t => `<button class="loa" type="button" aria-label="Nghe tiếng ${t}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.5 6.5a7.7 7.7 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
+  TRANG.set('doan-am/index.html', trang({
+    up: '../', tieuDe: 'Trò chơi đoán âm từ tiếng Việt', moTa: "Thuyền chở chữ Hán qua ba bến Việt, Trung, Nhật. Bạn dựa vào âm Hán Việt để đoán pinyin và on'yomi.",
+    rieng: ['<link rel="stylesheet" href="doan-am.css" />', ...['net', 'chu', 'bien', 'doan-am'].map(f => `<script src="${f}.js" defer></script>`)].join('\n  '),
+    than: `<div class="doan-dau"><h1>Đoán âm từ tiếng Việt</h1><span class="tag" id="ten-man"></span><p class="brief"><span id="mo"></span> Nhiều chữ khác cũng đổi như vậy.</p></div>
+      <noscript><p class="analogy">Trò này cần bật JavaScript mới chơi được.</p></noscript>
+      <section class="doan" aria-label="Trò đoán âm">
+        <svg class="bien" id="bien" viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" role="img"></svg>
+        <div class="ban-doan">
+          <p class="loi" id="loi" role="status"></p>
+          <div class="hang-hoi"><h2 class="cau-hoi" id="cau-hoi"></h2><p class="thu-tu" id="thu-tu"></p></div>
+          <div class="chon-am" id="chon-am" role="group" aria-labelledby="cau-hoi"><button type="button"></button><button type="button"></button><button type="button"></button></div>
+          <button class="tiep" id="tiep" type="button" hidden></button><button class="tiep lai" id="lai" type="button" hidden>Chơi lại màn này</button>
+          <dl class="ba-am ba-ben" id="ba-ben"><div><dt>Việt</dt><dd lang="vi"></dd></div><div><dt>Trung</dt><dd lang="zh-Latn"></dd>${loa('Trung')}</div><div><dt>Nhật</dt><dd lang="ja-Latn"></dd>${loa('Nhật')}</div></dl>
+        </div>
+        <p class="chu-thich">Cách chơi: bấm âm bạn đoán, thuyền sẽ chở chữ sang bến đó rồi lộ đáp án. Chữ trên buồm giữ nguyên, hai thùng âm thì đổi nhãn theo từng bến. Để ý thùng tím, nó đổi rất đều.</p>
+      </section>
+      <section class="cac-man" aria-labelledby="muc-man">${dauMuc('<span id="muc-man">Chọn màn</span>', '8 chữ mỗi màn')}<ol id="ds-man"></ol></section>
+      <section class="so" id="so" aria-labelledby="muc-so" hidden>${dauMuc('<span id="muc-so">Các chữ đã qua ba bến</span>', '')}<ul></ul></section>
+      <p class="cap">Nét chữ họ ${han('青')} dựa trên <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © Ulrich Apel, giấy phép <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.vi">CC BY-SA 3.0</a>. Điểm chỉ lưu trên máy bạn.</p>`,
+  }));
+}
 
 // Trang từng bộ kiện
 for (const loai of ['bo-nghia', 'goc-am']) {
