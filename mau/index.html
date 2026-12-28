@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Bản mẫu: nhìn ra hình, nhớ ra chữ — Chữ Hán dễ nhớ</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="mau.css" />
+  <script src="net.js" defer></script>
+  <script src="may.js" defer></script>
+  <script src="hinh.js" defer></script>
+  <script src="trang.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header><a class="brand" href="../index.html"><span class="mark" aria-hidden="true"><span class="han" lang="zh-Hant">人</span></span> Chữ Hán dễ nhớ</a><nav class="nav" aria-label="Mục chính"><a href="../bo-nghia/index.html">Bộ nghĩa</a><a href="../goc-am/index.html">Gốc âm</a><a href="../ho-chu/index.html">Họ chữ</a><a href="../cau-noi-am/index.html">Cầu nối âm</a></nav></header>
+    <main>
+      <div class="mau-dau"><h1>Nhìn ra hình, nhớ ra chữ</h1><span class="tag">Bản mẫu</span></div>
+
+      <section aria-label="Hình biến thành chữ">
+        <div class="chon" id="chon" role="group" aria-label="Chọn một bộ"></div>
+        <div class="bo-mau">
+          <div>
+            <svg class="san vuong" id="san-bo" viewBox="-5.5 -5.5 120 120" role="img"></svg>
+            <div class="dieu-khien">
+              <button class="nut-tron" id="chieu" type="button" aria-label="Xem lại từ đầu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8c0 .9 1 1.4 1.7.9l9.2-6.4c.7-.4.7-1.4 0-1.8L9.7 4.7c-.7-.5-1.7 0-1.7.9Z" fill="currentColor"/></svg></button>
+              <input class="keo" id="keo" type="range" min="0" max="200" step="1" value="0" aria-label="Kéo để hình chảy thành chữ" />
+              <div class="moc" id="moc">
+                <button type="button" data-t="0"><svg class="moc-hinh" viewBox="-5.5 -5.5 120 120" aria-hidden="true"></svg><span>Hình</span></button>
+                <button type="button" data-t="1"><img class="moc-hinh" alt="" width="48" height="48" /><span>Chữ cổ<small>hơn 3.000 năm trước</small></span></button>
+                <button type="button" data-t="2"><span class="moc-hinh han" lang="zh-Hant" aria-hidden="true"></span><span>Bây giờ</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="bo-chu" id="bo-chu"></div>
+        </div>
+      </section>
+
+      <section class="mau-muc" aria-labelledby="muc-rap">
+        <div class="section-head"><h2 id="muc-rap">Chữ tự ráp: họ thanh <span class="han" lang="zh-Hant">青</span></h2></div>
+        <p class="rap-chu-giai"><b class="n">Xanh lá</b> là phần nghĩa, <b class="a">tím</b> là phần âm. Câu dưới mỗi chữ là mẹo nhớ, không phải gốc chữ.</p>
+        <div class="rap" id="rap"></div>
+      </section>
+    </main>
+    <footer><p>Nét chữ dựa trên <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © Ulrich Apel, giấy phép <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.vi">CC BY-SA 3.0</a>. Hình chữ cổ dựa trên <a href="https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters_project">Wikimedia Commons</a>, phạm vi công cộng.</p></footer>
+  </div>
+</body>
+</html>
