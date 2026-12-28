@@ -211,6 +211,7 @@ const dauMuc = (ten, dem) => `<div class="section-head"><h2>${ten}</h2><span cla
         <p class="cap">${soNghia + soAm} bộ kiện này cộng các nét đơn ghép trọn được 78% chữ Jōyō của Nhật và 80% chữ Trung thông dụng, tính theo dạng phồn thể.</p>
         <div class="banner co-hinh"><img src="doan-am/thuyen.svg" alt="" width="400" height="270" /><div><b>Đoán pinyin và on'yomi từ âm Hán Việt</b><span>Với đuôi -ng, -n, -m, -c, -t, đoán đúng âm cuối từ 94% trở lên. Chơi thử: thuyền chở chữ qua ba bến Việt, Trung, Nhật, bạn đoán âm.</span><p><a href="doan-am/index.html">Chơi đoán âm →</a><a class="phu" href="cau-noi-am/index.html">Xem cầu nối âm</a></p></div></div>
         <div class="banner co-hinh"><img src="rap-chu/bia.svg" alt="" width="400" height="270" /><div><b>Ráp mảnh thành chữ</b><span>Mỗi họ chữ là một nhân vật. Bạn ráp thêm một mảnh, nhân vật biến hình theo nghĩa chữ mới: bánh bao thêm tay là ôm, thêm nước là ra bọt.</span><p><a href="rap-chu/index.html">Chơi ráp chữ →</a></p></div></div>
+        <div class="banner co-hinh"><img src="nghe-tu/bia.svg" alt="" width="400" height="270" /><div><b>Nghe vẹt đoán từ</b><span>Vẹt nói một từ tiếng Nhật hoặc tiếng Trung, bạn đoán tiếng Việt là từ gì. Nghe “anzen” hay “ānquán” thì ra “an toàn”. Nhớ bật loa.</span><p><a href="nghe-tu/index.html">Chơi nghe đoán từ →</a></p></div></div>
       </section>
       <section class="section">
         ${dauMuc('Bộ nghĩa theo chủ đề', `${soNghia} bộ`)}
@@ -320,6 +321,31 @@ TRANG.set('rap-chu/index.html', trang({
       <section class="bo-anh tinh" id="bo-anh" aria-labelledby="muc-anh" hidden>${dauMuc('<span id="muc-anh"></span>', '')}<ul></ul></section>
       <p class="cap">Hình và câu nhớ là mẹo, không phải lúc nào cũng đúng nguồn gốc chữ. Điểm chỉ lưu trên máy bạn.</p>`,
 }));
+
+// Trò nghe đoán từ. Phần chơi nằm ở nghe-tu/*.js, đây chỉ dựng khung trang; bảng âm và khung mượn của hai trò trước
+{
+  const nut = (id, ten, hinh, them = '') => `<button type="button" id="${id}"${them}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${hinh}</svg>${ten}</button>`;
+  TRANG.set('nghe-tu/index.html', trang({
+    up: '../', tieuDe: 'Trò chơi nghe vẹt đoán từ', moTa: 'Vẹt nói tiếng Nhật hoặc tiếng Trung, bạn nghe và đoán xem đó là từ nào trong tiếng Việt.',
+    rieng: ['../doan-am/doan-am', '../rap-chu/rap-chu', 'nghe-tu'].map(f => `<link rel="stylesheet" href="${f}.css" />`).concat(['hinh', 'tu', 'nghe-tu'].map(f => `<script src="${f}.js" defer></script>`)).join('\n  '),
+    than: `<div class="doan-dau"><h1>Nghe vẹt đoán từ</h1><span class="tag" id="ten-man"></span><p class="brief">Nghe tiếng Nhật, tiếng Trung mà đoán ra tiếng Việt.</p></div>
+      <noscript><p class="analogy">Trò này cần bật JavaScript mới chơi được.</p></noscript>
+      <section class="nghe" aria-label="Trò nghe đoán từ">
+        <div class="hang-hoi"><h2 class="cau-hoi" id="cau-hoi"></h2><p class="thu-tu" id="thu-tu"></p></div>
+        <svg class="bien" id="san" viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" role="img"></svg>
+        <div class="nut-nghe" id="nut-nghe" role="group" aria-label="Nghe vẹt nói" hidden>${nut('nghe-lai', 'Nghe lại', '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.7 7.7 0 0 1 0 11"/>')}${nut('nghe-cham', 'Chậm', '<path d="M4 15.5a6.8 6.8 0 0 1 13.6 0Z" fill="currentColor"/><path d="M17.6 15.5c.2-3.6 4.4-4 4.4-1.4 0 1.7-1.7 2-3.4 2H4M7 16v2.6M14.6 16v2.6"/>')}${nut('xem-chu', 'Xem chữ', '<path d="M2.5 12S6 6.2 12 6.2 21.5 12 21.5 12 18 17.8 12 17.8 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.5"/>', ' aria-pressed="false"')}</div>
+        <div class="the-tu tinh" id="the-tu" role="group" aria-labelledby="cau-hoi" hidden></div>
+        <p class="loi" id="loi" role="status"></p>
+        <div class="chon-tieng tinh" id="chon-tieng" role="group" aria-label="Chọn tiếng cho vẹt nói"></div>
+        <div class="hang-nut"><button class="tiep" id="tiep" type="button" hidden></button><button class="tiep lai" id="tieng-kia" type="button" hidden></button></div>
+        ${bangAm('ba-am')}
+        <p class="chu-thich">Cách chơi: nghe vẹt nói rồi bấm vào từ tiếng Việt cùng gốc. Chọn sai thì vẹt đọc cho nghe từ bạn vừa chọn, rồi nói lại từ đang hỏi. Mỗi từ trúng ngay lần đầu, vẹt được một trái ớt.</p>
+      </section>
+      <section class="cac-man rap-man nghe-man tinh" aria-labelledby="muc-man">${dauMuc('<span id="muc-man">Chọn màn</span>', '8 từ mỗi màn')}<ol id="ds-man"></ol></section>
+      <section class="bo-anh so-tu tinh" id="bo-anh" aria-labelledby="muc-anh" hidden>${dauMuc('<span id="muc-anh">Sổ từ của vẹt</span>', 'Bấm vào âm để nghe lại')}<ul></ul></section>
+      <p class="cap">Vẹt nói bằng giọng đọc của trình duyệt, nên mỗi máy nghe mỗi khác. Câu nhớ là mẹo, không phải lúc nào cũng đúng nguồn gốc chữ. Điểm chỉ lưu trên máy bạn.</p>`,
+  }));
+}
 
 // Trang từng bộ kiện
 for (const loai of ['bo-nghia', 'goc-am']) {

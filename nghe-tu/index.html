@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trò chơi nghe vẹt đoán từ — Chữ Hán dễ nhớ</title>
+  <meta name="description" content="Vẹt nói tiếng Nhật hoặc tiếng Trung, bạn nghe và đoán xem đó là từ nào trong tiếng Việt." />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../doan-am/doan-am.css" />
+  <link rel="stylesheet" href="../rap-chu/rap-chu.css" />
+  <link rel="stylesheet" href="nghe-tu.css" />
+  <script src="hinh.js" defer></script>
+  <script src="tu.js" defer></script>
+  <script src="nghe-tu.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header><a class="brand" href="../index.html"><span class="mark" aria-hidden="true"><span class="han" lang="zh-Hant">人</span></span> Chữ Hán dễ nhớ</a><nav class="nav" aria-label="Mục chính"><a href="../bo-nghia/index.html">Bộ nghĩa</a><a href="../goc-am/index.html">Gốc âm</a><a href="../ho-chu/index.html">Họ chữ</a><a href="../cau-noi-am/index.html">Cầu nối âm</a></nav></header>
+    <main>
+      
+      <div class="doan-dau"><h1>Nghe vẹt đoán từ</h1><span class="tag" id="ten-man"></span><p class="brief">Nghe tiếng Nhật, tiếng Trung mà đoán ra tiếng Việt.</p></div>
+      <noscript><p class="analogy">Trò này cần bật JavaScript mới chơi được.</p></noscript>
+      <section class="nghe" aria-label="Trò nghe đoán từ">
+        <div class="hang-hoi"><h2 class="cau-hoi" id="cau-hoi"></h2><p class="thu-tu" id="thu-tu"></p></div>
+        <svg class="bien" id="san" viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" role="img"></svg>
+        <div class="nut-nghe" id="nut-nghe" role="group" aria-label="Nghe vẹt nói" hidden><button type="button" id="nghe-lai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.7 7.7 0 0 1 0 11"/></svg>Nghe lại</button><button type="button" id="nghe-cham"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15.5a6.8 6.8 0 0 1 13.6 0Z" fill="currentColor"/><path d="M17.6 15.5c.2-3.6 4.4-4 4.4-1.4 0 1.7-1.7 2-3.4 2H4M7 16v2.6M14.6 16v2.6"/></svg>Chậm</button><button type="button" id="xem-chu" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 6.2 12 6.2 21.5 12 21.5 12 18 17.8 12 17.8 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>Xem chữ</button></div>
+        <div class="the-tu tinh" id="the-tu" role="group" aria-labelledby="cau-hoi" hidden></div>
+        <p class="loi" id="loi" role="status"></p>
+        <div class="chon-tieng tinh" id="chon-tieng" role="group" aria-label="Chọn tiếng cho vẹt nói"></div>
+        <div class="hang-nut"><button class="tiep" id="tiep" type="button" hidden></button><button class="tiep lai" id="tieng-kia" type="button" hidden></button></div>
+        <dl class="ba-am ba-ben" id="ba-am"><div><dt>Việt</dt><dd lang="vi"></dd></div><div><dt>Trung</dt><dd lang="zh-Latn"></dd><button class="loa" type="button" aria-label="Nghe tiếng Trung" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.5 6.5a7.7 7.7 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div><dt>Nhật</dt><dd lang="ja-Latn"></dd><button class="loa" type="button" aria-label="Nghe tiếng Nhật" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.5 6.5a7.7 7.7 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></dl>
+        <p class="chu-thich">Cách chơi: nghe vẹt nói rồi bấm vào từ tiếng Việt cùng gốc. Chọn sai thì vẹt đọc cho nghe từ bạn vừa chọn, rồi nói lại từ đang hỏi. Mỗi từ trúng ngay lần đầu, vẹt được một trái ớt.</p>
+      </section>
+      <section class="cac-man rap-man nghe-man tinh" aria-labelledby="muc-man"><div class="section-head"><h2><span id="muc-man">Chọn màn</span></h2><span class="count">8 từ mỗi màn</span></div><ol id="ds-man"></ol></section>
+      <section class="bo-anh so-tu tinh" id="bo-anh" aria-labelledby="muc-anh" hidden><div class="section-head"><h2><span id="muc-anh">Sổ từ của vẹt</span></h2><span class="count">Bấm vào âm để nghe lại</span></div><ul></ul></section>
+      <p class="cap">Vẹt nói bằng giọng đọc của trình duyệt, nên mỗi máy nghe mỗi khác. Câu nhớ là mẹo, không phải lúc nào cũng đúng nguồn gốc chữ. Điểm chỉ lưu trên máy bạn.</p>
+    </main>
+    <footer>
+      <div class="foot-grid">
+        <div class="foot-brand"><a class="brand" href="../index.html"><span class="mark" aria-hidden="true"><span class="han" lang="zh-Hant">人</span></span> Chữ Hán dễ nhớ</a><p>Nhớ bộ kiện, đoán được cả họ chữ.</p></div>
+        <nav class="foot-col" aria-label="Khám phá"><p class="foot-h">Khám phá</p><a href="../bo-nghia/index.html">Bộ nghĩa</a><a href="../goc-am/index.html">Gốc âm</a><a href="../ho-chu/index.html">Họ chữ</a><a href="../cau-noi-am/index.html">Cầu nối âm</a></nav>
+        <div class="foot-col"><p class="foot-h">Cùng nhà</p><a href="https://leona3893.github.io/don-gian-hoa/">IT nói tiếng người</a></div>
+        <div class="foot-col"><p class="foot-h">Nguồn</p><p>Âm đọc và từ ghép dùng dữ liệu của KANJIDIC2, JMdict, CC-CEDICT và Unihan. <a href="../cau-noi-am/index.html#nguon">Xem nguồn và giấy phép</a></p></div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
