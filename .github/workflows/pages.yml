@@ -1,0 +1,50 @@
+# Đưa site lên GitHub Pages mỗi khi push lên main.
+# Dữ liệu sai thì build báo lỗi, bước deploy không chạy, site đang chạy giữ nguyên bản cũ.
+name: Đưa lên GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # cho phép bấm "Run workflow" bằng tay trên tab Actions
+
+permissions:
+  contents: read
+  pages: write              # cần cho deploy-pages
+  id-token: write           # cần cho deploy-pages
+
+# Không cho hai lần deploy chạy chồng lên nhau.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build + deploy
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Lấy code
+        uses: actions/checkout@v4
+
+      - name: Cài Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Dựng lại từ du-lieu.js, nên quên build trước khi commit thì site vẫn đúng.
+      - name: Dựng site
+        run: node build.mjs
+
+      - name: Cấu hình Pages
+        uses: actions/configure-pages@v5
+
+      - name: Đóng gói site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
