@@ -187,6 +187,14 @@ const theGoc = b => `<a class="the-goc" href="${b.file.split('/')[1]}">${han(b.c
 const nhayToi = (ds, ten) => `<nav class="chips" aria-label="${ten}">${ds.map(g => `<a class="chip" href="#${idNhom(g)}">${esc(tenNhom(g))}</a>`).join('')}</nav>`;
 const dauMuc = (ten, dem) => `<div class="section-head"><h2>${ten}</h2><span class="count">${dem}</span></div>`;
 
+// Các trò chơi trên trang chủ: thư mục, tên file bìa, tên trò (đúng như trên trang trò), một câu mời
+const TRO = [
+  ['doan-am', 'thuyen', 'Đoán âm từ tiếng Việt', 'Chở chữ qua ba bến Việt, Trung, Nhật, đoán âm từng bến.'],
+  ['rap-chu', 'bia', 'Ráp mảnh thành chữ', 'Thêm một mảnh, nhân vật biến hình theo nghĩa chữ mới.'],
+  ['nghe-tu', 'bia', 'Nghe vẹt đoán từ', 'Vẹt nói tiếng Nhật, tiếng Trung. Bạn đoán tiếng Việt là gì.'],
+  ['lac-ho', 'bia', 'Tìm chữ lạc họ', 'Sói đeo mặt nạ trà trộn vào đàn. Bạn nhìn chữ mà tìm ra nó.'],
+];
+
 // Trang chủ
 {
   const mau = BO.get('青');
@@ -209,10 +217,11 @@ const dauMuc = (ten, dem) => `<div class="section-head"><h2>${ten}</h2><span cla
         ${dauMuc('Học theo ba bước', `${soNghia + soAm} bộ kiện, ${CHU.length} chữ`)}
         <ol class="buoc">${buoc.map(([m, c, lop, t, p]) => `<li><a class="term${lop}" href="${m}/index.html"><span class="o-chu nho${lop}">${han(c)}</span><h3>${t}</h3><p>${p}</p></a></li>`).join('')}</ol>
         <p class="cap">${soNghia + soAm} bộ kiện này cộng các nét đơn ghép trọn được 78% chữ Jōyō của Nhật và 80% chữ Trung thông dụng, tính theo dạng phồn thể.</p>
-        <div class="banner co-hinh"><img src="doan-am/thuyen.svg" alt="" width="400" height="270" /><div><b>Đoán pinyin và on'yomi từ âm Hán Việt</b><span>Với đuôi -ng, -n, -m, -c, -t, đoán đúng âm cuối từ 94% trở lên. Chơi thử: thuyền chở chữ qua ba bến Việt, Trung, Nhật, bạn đoán âm.</span><p><a href="doan-am/index.html">Chơi đoán âm →</a><a class="phu" href="cau-noi-am/index.html">Xem cầu nối âm</a></p></div></div>
-        <div class="banner co-hinh"><img src="rap-chu/bia.svg" alt="" width="400" height="270" /><div><b>Ráp mảnh thành chữ</b><span>Mỗi họ chữ là một nhân vật. Bạn ráp thêm một mảnh, nhân vật biến hình theo nghĩa chữ mới: bánh bao thêm tay là ôm, thêm nước là ra bọt.</span><p><a href="rap-chu/index.html">Chơi ráp chữ →</a></p></div></div>
-        <div class="banner co-hinh"><img src="nghe-tu/bia.svg" alt="" width="400" height="270" /><div><b>Nghe vẹt đoán từ</b><span>Vẹt nói một từ tiếng Nhật hoặc tiếng Trung, bạn đoán tiếng Việt là từ gì. Nghe “anzen” hay “ānquán” thì ra “an toàn”. Nhớ bật loa.</span><p><a href="nghe-tu/index.html">Chơi nghe đoán từ →</a></p></div></div>
-        <div class="banner co-hinh"><img src="lac-ho/bia.svg" alt="" width="400" height="270" /><div><b>Tìm chữ lạc họ</b><span>Mỗi họ chữ là một đàn thú, con nào cũng đeo bảng ghi một chữ. Có con sói đeo mặt nạ trà trộn vào, bạn nhìn chữ mà tìm ra nó.</span><p><a href="lac-ho/index.html">Chơi tìm chữ lạc họ →</a></p></div></div>
+      </section>
+      <section class="section">
+        ${dauMuc('Học qua trò chơi', `${TRO.length} trò`)}
+        <div class="tro">${TRO.map(([m, bia, ten, moi]) => `<a class="term" href="${m}/index.html"><span class="bia"><img src="${m}/${bia}.svg" alt="" width="400" height="270" /></span><h3>${ten}</h3><p>${moi}</p></a>`).join('')}</div>
+        <p class="cap">Với đuôi -ng, -n, -m, -c, -t, nhìn âm Hán Việt là đoán đúng âm cuối của pinyin và on'yomi từ 94% trở lên. <a href="cau-noi-am/index.html">Xem&nbsp;cầu&nbsp;nối&nbsp;âm</a></p>
       </section>
       <section class="section">
         ${dauMuc('Bộ nghĩa theo chủ đề', `${soNghia} bộ`)}
