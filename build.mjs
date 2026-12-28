@@ -212,6 +212,7 @@ const dauMuc = (ten, dem) => `<div class="section-head"><h2>${ten}</h2><span cla
         <div class="banner co-hinh"><img src="doan-am/thuyen.svg" alt="" width="400" height="270" /><div><b>Đoán pinyin và on'yomi từ âm Hán Việt</b><span>Với đuôi -ng, -n, -m, -c, -t, đoán đúng âm cuối từ 94% trở lên. Chơi thử: thuyền chở chữ qua ba bến Việt, Trung, Nhật, bạn đoán âm.</span><p><a href="doan-am/index.html">Chơi đoán âm →</a><a class="phu" href="cau-noi-am/index.html">Xem cầu nối âm</a></p></div></div>
         <div class="banner co-hinh"><img src="rap-chu/bia.svg" alt="" width="400" height="270" /><div><b>Ráp mảnh thành chữ</b><span>Mỗi họ chữ là một nhân vật. Bạn ráp thêm một mảnh, nhân vật biến hình theo nghĩa chữ mới: bánh bao thêm tay là ôm, thêm nước là ra bọt.</span><p><a href="rap-chu/index.html">Chơi ráp chữ →</a></p></div></div>
         <div class="banner co-hinh"><img src="nghe-tu/bia.svg" alt="" width="400" height="270" /><div><b>Nghe vẹt đoán từ</b><span>Vẹt nói một từ tiếng Nhật hoặc tiếng Trung, bạn đoán tiếng Việt là từ gì. Nghe “anzen” hay “ānquán” thì ra “an toàn”. Nhớ bật loa.</span><p><a href="nghe-tu/index.html">Chơi nghe đoán từ →</a></p></div></div>
+        <div class="banner co-hinh"><img src="lac-ho/bia.svg" alt="" width="400" height="270" /><div><b>Tìm chữ lạc họ</b><span>Mỗi họ chữ là một đàn thú, con nào cũng đeo bảng ghi một chữ. Có con sói đeo mặt nạ trà trộn vào, bạn nhìn chữ mà tìm ra nó.</span><p><a href="lac-ho/index.html">Chơi tìm chữ lạc họ →</a></p></div></div>
       </section>
       <section class="section">
         ${dauMuc('Bộ nghĩa theo chủ đề', `${soNghia} bộ`)}
@@ -346,6 +347,26 @@ TRANG.set('rap-chu/index.html', trang({
       <p class="cap">Vẹt nói bằng giọng đọc của trình duyệt, nên mỗi máy nghe mỗi khác. Câu nhớ là mẹo, không phải lúc nào cũng đúng nguồn gốc chữ. Điểm chỉ lưu trên máy bạn.</p>`,
   }));
 }
+
+// Trò tìm chữ lạc họ. Phần chơi nằm ở lac-ho/*.js, đây chỉ dựng khung trang; nút và khung mượn của hai trò đầu
+TRANG.set('lac-ho/index.html', trang({
+  up: '../', tieuDe: 'Trò chơi tìm chữ lạc họ', moTa: 'Mỗi họ chữ Hán là một đàn thú, con nào cũng đeo bảng ghi một chữ. Bạn nhìn chữ mà tìm ra con sói đeo mặt nạ.',
+  rieng: ['../doan-am/doan-am', '../rap-chu/rap-chu', 'lac-ho'].map(f => `<link rel="stylesheet" href="${f}.css" />`).concat(['hinh', 'dan', 'tach', 'lac-ho'].map(f => `<script src="${f}.js" defer></script>`)).join('\n  '),
+  than: `<div class="doan-dau"><h1>Tìm chữ lạc họ</h1><span class="tag" id="ten-man"></span><p class="brief">Sói đeo mặt nạ trà trộn vào đàn. Bạn nhìn chữ trên bảng mà tìm ra nó.</p></div>
+      <noscript><p class="analogy">Trò này cần bật JavaScript mới chơi được.</p></noscript>
+      <section class="lac" aria-label="Trò tìm chữ lạc họ">
+        <div class="hang-hoi"><h2 class="cau-hoi" id="cau-hoi"></h2><p class="thu-tu" id="thu-tu"></p></div>
+        <div class="san-khau"><svg class="bien" id="san" viewBox="0 0 400 314" preserveAspectRatio="xMidYMid slice" role="img"></svg><div class="nut-con" id="nut-con" role="group" aria-labelledby="cau-hoi" hidden></div></div>
+        <button class="nut-keu" id="nut-keu" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c5 0 9 3 9 7s-4 7-9 7c-.9 0-1.8-.1-2.6-.3L5 20.5l.7-4.2C4 15 3 13.1 3 11c0-4 4-7 9-7Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>Cho cả đàn kêu</button>
+        <p class="loi" id="loi" role="status"></p>
+        <div class="hang-nut"><button class="tiep" id="tiep" type="button"></button><button class="tiep lai" id="lai" type="button" hidden>Chơi lại màn này</button></div>
+        <table class="bang-dan" id="bang-dan" hidden></table>
+        <p class="chu-thich" id="cach-choi">Cách chơi: bấm vào con bạn nghi. Bấm nhầm con thật thì nó giận, rồi chỉ cho bạn mảnh chung của cả đàn. Nhìn không ra thì bấm Cho cả đàn kêu. Bắt trúng ngay lần đầu, chó được một khúc xương.</p>
+      </section>
+      <section class="cac-man rap-man lac-man tinh" aria-labelledby="muc-man">${dauMuc('<span id="muc-man">Chọn màn</span>', '4 đàn mỗi màn')}<ol id="ds-man"></ol></section>
+      <section class="bo-anh so-dan tinh" id="bo-anh" aria-labelledby="muc-anh" hidden>${dauMuc('<span id="muc-anh">Sổ bầy đàn</span>', '')}<ul></ul></section>
+      <p class="cap">Câu nhớ là mẹo, không phải lúc nào cũng đúng nguồn gốc chữ. Điểm chỉ lưu trên máy bạn.</p>`,
+}));
 
 // Trang từng bộ kiện
 for (const loai of ['bo-nghia', 'goc-am']) {
